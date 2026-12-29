@@ -24,7 +24,7 @@ export default function Home({
       const blob = await (await fetch(ex.src)).blob();
       onFile(new File([blob], ex.label, { type: blob.type || "image/jpeg" }));
     } catch {
-      
+      // Example failed to load, the user can still upload a photo.
     }
   }
 

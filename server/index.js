@@ -2,7 +2,8 @@ import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import handler from "./handler.js";
+import snap from "./handler.js";
+import report from "./report.js";
 import { runHandler } from "./adapter.js";
 
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");
@@ -13,10 +14,19 @@ const TYPES = {
   ".webp": "image/webp", ".ico": "image/x-icon", ".json": "application/json",
 };
 
-http.createServer(async (req, res) => {
-  const { pathname } = new URL(req.url, "http://localhost");
+const ROUTES = { "/api/snap": snap, "/api/report": report };
 
-  if (pathname === "/api/snap") {
+http.createServer(async (req, res) => {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  } catch {
+    res.statusCode = 400;
+    return res.end();
+  }
+
+  const handler = ROUTES[pathname];
+  if (handler) {
     return runHandler(handler, req, res).catch((err) => {
       console.error(err);
       res.statusCode = 500;
@@ -24,7 +34,7 @@ http.createServer(async (req, res) => {
     });
   }
 
-  let file = path.join(dist, path.normalize(decodeURIComponent(pathname)));
+  let file = path.join(dist, path.normalize(pathname));
   if (!file.startsWith(dist)) { res.statusCode = 403; return res.end(); }
   try {
     if ((await stat(file)).isDirectory()) file = path.join(file, "index.html");

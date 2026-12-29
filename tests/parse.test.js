@@ -50,3 +50,23 @@ test("safety check flags risky advice but not negated or harmless text", () => {
   assert.equal(findRiskyAdvice("Find another tree nearby and compare its leaves.").length, 0);
   assert.equal(findRiskyAdvice("Pick a quiet spot and watch the bird for five minutes.").length, 0);
 });
+
+test("safety check covers more risky wording and allows harmless wording", () => {
+  for (const text of [
+    "Smell the flower up close.",
+    "Gently stroke the caterpillar.",
+    "Pick the mushroom and look underneath.",
+    "Pick three leaves and compare them.",
+    "Don't forget to touch the bark.",
+    "Not sure what it is? Taste a berry.",
+  ]) {
+    assert.ok(findRiskyAdvice(text).length > 0, text);
+  }
+  for (const text of [
+    "Try to catch a glimpse of the bird.",
+    "Watch the birds feeding from a distance.",
+    "Do not smell or touch it.",
+  ]) {
+    assert.equal(findRiskyAdvice(text).length, 0, text);
+  }
+});

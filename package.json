@@ -9,6 +9,7 @@
     "start": "node server/index.js",
     "start:local": "node --env-file=.env.local server/index.js",
     "test": "node --test",
+    "test:api": "node --env-file=.env.local scripts/try-model.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

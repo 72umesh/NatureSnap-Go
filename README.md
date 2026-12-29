@@ -35,7 +35,7 @@ Once you're ready, put your phone away and go explore.
 
 ## Run it yourself
 
-You need [Node.js](https://nodejs.org) 20.6 or newer and a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+You need [Node.js](https://nodejs.org) 20.19+ or 22.12+ and a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
 ```bash
 npm install
